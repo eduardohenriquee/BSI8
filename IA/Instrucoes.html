@@ -1,0 +1,71 @@
+IA para Texto (NLP): Versão com Datasets e Exercícios Aplicativos
+Objetivo: aplicar técnicas de NLP (pré-processamento, TF-IDF, Embeddings, Transformers, Sentimento e Geração de Texto) em dados reais da sua instituição/empresa, guiado por exercícios com critérios de avaliação.
+
+Crie uma célula para cada item abaixo.
+
+1) Setup do ambiente
+2) Datasets do curso (modelos CSV prontos)
+Vamos trabalhar com três formatos de dados comuns no cotidiano profissional. Faça upload dos seus CSVs (mesma estrutura), caso os tenha ou edite os modelos:
+
+ecommerce_avaliacoes.csv — avaliações de produtos (colunas: text,label).
+tickets_suporte.csv — chamados de suporte (colunas: text,label onde label pode ser prioridade ou sentimento).
+rede_social_posts.csv — posts/tweets (colunas: text,label).
+Labels sugeridos: positivo/negativo/neutro (para sentimento) ou classes de negócio (p.ex.: faturamento, logistica, produto).
+
+Como usar seus dados reais:
+
+Clique no ícone de pasta (Colab) → Upload → envie seu CSV com as mesmas colunas.
+Ajuste o caminho nas células de leitura (ex.: pd.read_csv('/content/meus_dados.csv')).
+Garanta que a coluna de texto chama-se text e a de rótulo label.
+3) Pré-processamento de Texto (pipeline reaproveitável)
+Pipeline simples e reutilizável: normaliza, remove URL/pontuação, tokeniza, remove stopwords e aplica stemming.
+
+4) Baseline com TF-IDF + Regressão Logística
+Treinamos um modelo rápido usando TF-IDF. Use este baseline como referência de qualidade para comparar técnicas mais avançadas.
+
+5) Embeddings (Word2Vec) + Classificador
+Geramos embeddings com Word2Vec e treinamos um classificador usando a média dos vetores por documento.
+
+6) Transformers (BERTimbau) — zero-shot e fine-tuning leve
+Usaremos modelos pré-treinados para português quando possível.
+
+Zero-shot (sem treino adicional): classifica com labels fornecidos em linguagem natural.
+Fine-tuning leve: esboço de código para ajustar rapidamente um modelo em poucos exemplos.
+Obs.: Em turmas, execute apenas em subset pequeno para caber no tempo de aula.
+
+7) Classificação de Sentimentos
+Pipeline simples com TF-IDF + LR (rápido) em ecommerce_avaliacoes.csv. Ajuste para o seu CSV.
+
+8) Geração de Texto com GPT-2 — prototipação
+Gere descrições de produto, respostas de atendimento, copy de marketing (prototipagem).
+
+9) Exercícios Aplicativos
+Exercício 1 — Pipeline de Pré-processamento Reutilizável
+Tarefa:
+
+Implemente limpar_texto com opções configuráveis (parâmetros para manter/remover pontuação, aplicar ou não stemming).
+Aplique no seu dataset e compare 3 variações (ex.: com/sem stopwords; com/sem stemming) no baseline TF-IDF + LR. Entrega: código + tabela comparando accuracy e f1_macro.
+Rubrica: correção (8), clareza/comentários (6), análise crítica (6).
+Exercício 2 — Baseline vs. Embeddings
+Tarefa:
+
+Treine TF-IDF + LR e Word2Vec + SVM no mesmo dataset (ex.: tickets_suporte.csv).
+Compare resultados e discuta vantagens/limitações de cada abordagem. Entrega: relatório curto (máx. 1 página) + métricas.
+Rubrica: resultados (10), discussão técnica (10), qualidade do código (5).
+Exercício 3 — Zero-shot para Routing de Tickets
+Tarefa:
+
+Use zero-shot classification para sugerir categoria de ticket (ex.: login, faturamento, produto).
+Crie uma função que recebe texto do ticket e retorna a top-1 label + score.
+Valide em 20 exemplos do seu dataset. Entrega: função + relatório com precision/recall por rótulo.
+Rubrica: funcionalidade (8), avaliação (8), clareza (4).
+Exercício 4 — Fine-tuning Leve com BERT em Português Brasileiro
+Tarefa:
+
+Faça fine-tuning em subset pequeno (≤ 1.000 linhas) do seu CSV de sentimento.
+Compare com o baseline TF-IDF + LR.
+Mostre matriz de confusão e F1-macro. Entrega: notebook com treino/avaliação + breve análise (máx. 1 página).
+Rubrica: execução correta (10), comparação e análise (10), boas práticas (5).
+Exercício 5 — Bônus
+Geração de texto: crie prompts diferentes para produzir respostas de atendimento consistentes e crie um pequeno guia de estilo (ex.: tom, comprimento, palavras proibidas).
+MLOps: salve e carregue o melhor modelo e crie um script de inferência (função predict(text)).
